@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHSTORE | التصميم الفاتح</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --danger: #dc2626;
+            --light-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        /* Soft Animated Background */
+        .bg-animate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        .bg-circle {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: move 15s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-20%, -20%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* Logo Section */
+        .logo-wrapper {
+            position: relative;
+            padding: 10px;
+        }
+
+        .logo-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed var(--primary);
+            border-radius: 50%;
+            animation: spin-slow 12s linear infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Card Style */
+        .main-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid white;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            width: 90%;
+            max-width: 420px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        /* Button Styling */
+        .btn-modern {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .btn-modern:hover:not(.disabled-btn) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-light {
+            background: white;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-light:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .disabled-btn {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #991b1b;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            background: #ecfdf5;
+            color: #065f46;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* Floating WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate">
+        <div class="bg-circle" style="top: 10%; right: 10%;"></div>
+        <div class="bg-circle" style="bottom: 10%; left: 10%; background: #60a5fa;"></div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/201121473424" target="_blank" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="main-card space-y-8">
+        
+        <!-- Header -->
+        <div class="text-center space-y-5">
+            <div class="flex justify-center">
+                <div class="logo-wrapper">
+                    <div class="logo-ring"></div>
+                    <img src="https://tech-store2.netlify.app/_next/image?url=https%3A%2F%2Fwww.appcreator24.com%2Fsrv%2Fimgs%2Fgen%2F3879946_ico.png%3Fv%3D5&w=64&q=75" 
+                         alt="TECHSTORE" class="logo-img">
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <h1 class="text-3xl font-black text-slate-800 tracking-tight">TECHSTORE</h1>
+                <div class="status-badge">
+                    <span class="dot"></span>
+                    خادم السيرفر: متصل ونشط
+                </div>
+            </div>
+        </div>
+
+        <!-- Links -->
+        <div class="space-y-4">
+            <p class="text-right text-xs font-bold text-slate-400 uppercase pr-2 tracking-widest">روابط المتجر</p>
+            
+            <div class="btn-modern disabled-btn">
+                <div class="flex flex-col text-right">
+                    <span class="text-sm">المتجر الأساسي</span>
+                    <span class="text-[10px] font-normal italic">معطل مؤقتاً للإصلاح</span>
+                </div>
+                <i class="fas fa-tools text-red-500"></i>
+            </div>
+
+            <a href="https://tech-store2.netlify.app/" target="_blank" class="btn-modern btn-primary">
+                <span>الرابط الاحتياطي 1</span>
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+
+            <a href="https://tqnyatstore.vercel.app/" target="_blank" class="btn-modern btn-light">
+                <span>الرابط الاحتياطي 2</span>
+                <i class="fas fa-link"></i>
+            </a>
+        </div>
+
+        <!-- Social Media -->
+        <div class="space-y-4 pt-2">
+            <p class="text-right text-xs font-bold text-slate-400 uppercase pr-2 tracking-widest">قنواتنا الرسمية</p>
+            <div class="grid grid-cols-3 gap-3">
+                <a href="https://web.facebook.com/share/g/16eN4dD6DQ/" target="_blank" class="btn-modern btn-light justify-center py-3">
+                    <i class="fab fa-facebook text-blue-600 text-xl"></i>
+                </a>
+                <a href="https://t.me/TqnyatStore" target="_blank" class="btn-modern btn-light justify-center py-3">
+                    <i class="fab fa-telegram text-sky-500 text-xl"></i>
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbCCufAGOj9nfuY9o93L" target="_blank" class="btn-modern btn-light justify-center py-3">
+                    <i class="fab fa-whatsapp text-green-600 text-xl"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pt-6 border-t border-slate-100 flex flex-col items-center gap-4">
+            <div class="flex items-center gap-2 text-[10px] text-slate-400 font-bold uppercase">
+                <i class="fas fa-shield-check"></i>
+                <span>آمن 100% ومحمي بواسطة الخادم</span>
+            </div>
+            <a href="https://wa.me/201121473424" target="_blank" class="text-xs text-slate-500 hover:text-blue-600 transition-colors flex items-center gap-1 font-semibold">
+                <span>تواصل مع المطور</span>
+                <i class="fas fa-code"></i>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
